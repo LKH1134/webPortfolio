@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="excel-sheet">
+      <rect x="20" y="9" width="38" height="46" rx="5"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#excel-sheet)">
+    <rect x="20" y="9" width="19" height="11.5" fill="#5F90F0"/>
+    <rect x="39" y="9" width="19" height="11.5" fill="#A9C6FB"/>
+    <rect x="20" y="20.5" width="19" height="11.5" fill="#4E82EC"/>
+    <rect x="39" y="20.5" width="19" height="11.5" fill="#8CB2F7"/>
+    <rect x="20" y="32" width="19" height="11.5" fill="#3E75E6"/>
+    <rect x="39" y="32" width="19" height="11.5" fill="#729FF4"/>
+    <rect x="20" y="43.5" width="19" height="11.5" fill="#3266D6"/>
+    <rect x="39" y="43.5" width="19" height="11.5" fill="#5F90F0"/>
+  </g>
+  <rect x="7" y="18" width="30" height="30" rx="5.5" fill="#17233F" fill-opacity="0.14"/>
+  <rect x="5" y="17" width="30" height="30" rx="5.5" fill="#467CEB"/>
+  <path fill="#FFFFFF" d="M13.2 23h4.1L20 28.8 22.7 23h4.1l-4.6 8.9 4.9 9.1h-4.2L20 35l-2.9 6h-4.2l4.9-9.1L13.2 23z"/>
+</svg>
