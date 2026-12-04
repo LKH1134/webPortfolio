@@ -1,0 +1,1990 @@
+<!doctype html>
+<html lang="ko"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5F90F0">
+  <title>이기현 | 게임 기획 포트폴리오</title>
+  
+  <style>
+    @font-face{font-family:Pretendard;src:url("fonts/Pretendard-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:Pretendard;src:url("fonts/Pretendard-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+    @font-face{font-family:Pretendard;src:url("fonts/Pretendard-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+    :root{--mint:#5F90F0;--ink:#08090a;--mist:#f2f2f2;--cloud:#dddddd}*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;color:var(--ink);background:#fff;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-size:16px;line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 max(24px,calc((100vw - 1200px)/2));background:#fff}.brand{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.08em}.brand-mark{display:grid;place-items:center;width:26px;height:26px;border-radius:4px;background:var(--mint);color:#fff}nav{display:flex;gap:32px;font-size:14px;font-weight:500}nav a{padding:8px 0;border-bottom:1px solid transparent}nav a:hover{color:var(--mint);border-color:var(--mint)}
+    .hero{position:relative;display:grid;min-height:calc(100svh - 72px);place-items:center;overflow:hidden;padding:80px 24px;color:#fff;background:var(--mint);isolation:isolate;text-align:center}.hero:before{position:absolute;z-index:-2;right:-10%;bottom:-45%;left:-10%;height:68%;border-radius:50% 50% 0 0;background:rgba(255,255,255,.12);content:""}.orbit{position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.2);border-radius:50%}.orbit.one{top:-210px;right:-100px;width:570px;height:570px}.orbit.two{bottom:-240px;left:-5%;width:780px;height:360px;transform:rotate(15deg)}.hero-copy{max-width:850px}.eyebrow{margin:0 0 16px;color:var(--mint);font-size:13px;font-weight:600;letter-spacing:.08em}.hero .eyebrow{display:flex;justify-content:center;align-items:center;gap:9px;color:#fff}.hero .eyebrow:before{width:6px;height:6px;border-radius:50%;background:#fff;content:""}.hero h1{margin:0;font-size:clamp(44px,6vw,76px);font-weight:600;line-height:1.08;letter-spacing:-.05em}.hero em{position:relative;font-style:normal}.hero em:after{position:absolute;right:2px;bottom:-6px;left:2px;height:5px;background:#fff;content:""}.primary-button{display:inline-flex;gap:28px;align-items:center;min-height:46px;margin-top:42px;padding:10px 16px;border-radius:4px;background:var(--ink);font-size:15px;font-weight:500;box-shadow:0 2px 4px rgba(0,0,0,.08)}
+    .section{max-width:1200px;margin:0 auto;padding:128px 0}.section+.section{border-top:1px solid var(--mist)}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:48px}.section-heading h2{margin:0;font-size:clamp(34px,4vw,48px);line-height:1.15;letter-spacing:-.04em}.section-heading>p{margin:0;color:#666}.slider-controls{display:flex;gap:8px;align-items:center}.slider-button{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--cloud);border-radius:4px;background:#fff;color:var(--ink);font-size:20px;cursor:pointer}.slider-button:hover{border-color:var(--mint);color:var(--mint)}
+    .project-viewport{margin-right:calc((1200px - 100vw)/2);padding-right:max(24px,calc((100vw - 1200px)/2));overflow:hidden}.project-track{display:flex;gap:20px;overflow-x:auto;padding:0 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--mint) var(--mist);-webkit-overflow-scrolling:touch}.project-track::-webkit-scrollbar{height:7px}.project-track::-webkit-scrollbar-track{background:var(--mist)}.project-track::-webkit-scrollbar-thumb{background:var(--mint);border-radius:8px}.project-card{display:grid;flex:0 0 min(900px,calc(100vw - 72px));grid-template-columns:1.15fr .85fr;overflow:hidden;border:1px solid var(--mist);border-radius:16px;background:#fff;scroll-snap-align:start}.project-visual{position:relative;display:flex;align-items:center;min-height:475px;padding:32px;background:#EEF3FF}.project-card:nth-child(2) .project-visual{background:#e9ecef}.project-card:nth-child(3) .project-visual{background:#f1eee8}.visual-label{position:absolute;top:20px;left:24px;color:var(--mint);font-size:11px;font-weight:600;letter-spacing:.1em}.screen{width:100%;overflow:hidden;border-radius:12px;background:#5F90F0;color:#fff;transform:perspective(900px) rotateY(4deg);box-shadow:0 20px 50px rgba(95,144,240,.18)}.screen.gray{background:#30343a}.screen.sand{background:#4b4033}.screen-top{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.12);font-size:11px;letter-spacing:.08em}.screen-top span{opacity:.55}.screen-body{display:grid;grid-template-columns:1.4fr .8fr;min-height:270px}.map{position:relative;background:radial-gradient(circle at 42% 45%,rgba(95,144,240,.4),transparent 5%),linear-gradient(115deg,transparent 49%,rgba(255,255,255,.08) 50%,transparent 51%)}.gray .map{background:linear-gradient(145deg,#4e5965 20%,#252a30 21% 40%,#59636e 41% 60%,#30363d 61%)}.sand .map{background:radial-gradient(circle at 50% 50%,#d5bb80 1%,transparent 2%),repeating-linear-gradient(45deg,#7f6a49 0 16px,#6f5a3b 16px 32px)}.node{position:absolute;width:34px;height:34px;border:1px solid rgba(255,255,255,.25);transform:rotate(45deg)}.node:nth-child(1){top:20%;left:15%}.node:nth-child(2){top:42%;left:43%}.node:nth-child(3){top:18%;left:70%}.node:nth-child(4){top:70%;left:25%}.node:nth-child(5){top:68%;left:72%}.screen-panel{padding:32px 22px;background:rgba(0,0,0,.16)}.screen-panel span{color:#5F90F0;font-size:10px;letter-spacing:.1em}.screen-panel b{display:block;margin:14px 0;font-size:17px}.screen-panel small{font-size:12px;line-height:1.6;opacity:.6}.progress{height:4px;margin-top:34px;background:rgba(255,255,255,.14)}.progress i{display:block;width:62%;height:100%;background:#5F90F0}.project-info{padding:46px 42px}.project-index{margin:0;color:var(--mint);font-size:13px;font-weight:600;letter-spacing:.08em}.project-info h3{margin:12px 0 20px;font-size:27px;line-height:1.3;letter-spacing:-.03em}.project-summary{margin:0 0 30px;color:#5f6361}.project-info dl{margin:0;border-top:1px solid var(--mist)}.project-info dl div{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--mist)}dt{color:#888;font-size:14px}dd{margin:0;font-size:14px;font-weight:500}.text-link{display:inline-flex;gap:30px;margin-top:28px;padding-bottom:4px;border-bottom:1px solid #222;font-size:14px;font-weight:600}
+    .skill-icon{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(95,144,240,.18);border-radius:8px;background:#fff;color:var(--mint);font-size:23px}.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.game-card{overflow:hidden;border:1px solid var(--mist);border-radius:16px}.game-visual{position:relative;display:grid;aspect-ratio:16/9;place-items:center;background:#5F90F0;color:#fff;font-size:90px}.game-visual.light{background:#EEF3FF;color:var(--mint)}.game-number{position:absolute;top:20px;left:24px;font-size:12px;letter-spacing:.1em;opacity:.7}.game-copy{padding:28px}.game-copy p{margin:0 0 8px;color:var(--mint);font-size:13px;font-weight:600}.game-copy h3{margin:0 0 10px;font-size:27px}.game-copy span{color:#666;font-size:15px}footer{display:grid;grid-template-columns:1fr auto;gap:60px;max-width:1200px;margin:40px auto 0;padding:74px 0 60px;border-top:1px solid var(--ink)}footer h2{margin:0;font-size:clamp(32px,4vw,48px);line-height:1.2;letter-spacing:-.04em}.footer-meta{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;min-width:260px}.footer-meta p{margin:0;color:#777;font-size:14px}.footer-meta a{border-bottom:1px solid;font-weight:600}.footer-meta .footer-phone{border:0;font-weight:400}.footer-meta small{margin-top:32px;color:#999;font-size:12px}
+    @media(max-width:1248px){.section,footer{margin-right:24px;margin-left:24px}.project-viewport{margin-right:-24px;padding-right:24px}}@media(max-width:760px){.topbar{height:62px;padding:0 20px}nav{display:none}.hero{min-height:calc(100svh - 62px);padding:72px 20px 56px}.hero h1{font-size:43px}.section{margin-right:20px;margin-left:20px;padding:88px 0}.section-heading{display:block;margin-bottom:34px}.section-heading>p{margin-top:18px;font-size:15px}.slider-controls{margin-top:22px}.project-viewport{margin-right:-20px;padding-right:20px}.project-card{grid-template-columns:1fr;flex-basis:calc(100vw - 56px)}.project-visual{min-height:300px;padding:20px}.screen{transform:none}.screen-body{grid-template-columns:1fr;min-height:210px}.screen-panel{display:none}.project-info{padding:32px 24px}.project-info h3{font-size:24px}.project-info dl div{grid-template-columns:82px 1fr}.game-grid{grid-template-columns:1fr}footer{grid-template-columns:1fr;gap:45px;margin:20px 20px 0;padding:58px 0 42px}.footer-meta{min-width:0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-track{scroll-behavior:auto}}
+    .project-screenshot{display:block;width:100%;height:100%;min-height:475px;object-fit:contain;object-position:center;border-radius:0}.project-visual.has-image{padding:0;background:#21160f}.project-visual.has-image .visual-label{z-index:1;padding:6px 9px;background:rgba(8,9,10,.72);color:#fff;border-radius:4px}@media(max-width:760px){.project-screenshot{min-height:300px}}
+    .hero{display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-height:calc(100svh - 72px);padding:64px 24px 34px;background:#5F90F0;text-align:center}.hero-copy{position:relative;z-index:2;align-self:flex-start;width:100%;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none}.hero-copy h1{max-width:none;font-size:clamp(15px,4.3vw,64px);white-space:nowrap;letter-spacing:-.065em}.hero em{color:#9CFFFDFF}.hero em:after{background:#9CFFFDFF}.hero-media{display:flex;flex-direction:column;align-items:center;width:100%}.hero-gallery{position:relative;z-index:1;display:flex;width:min(1000px,100%);height:clamp(250px,39vw,440px);overflow-x:auto;border:0;border-radius:0;background:transparent;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;opacity:.38}.hero-gallery::-webkit-scrollbar{display:none}.hero-gallery img{display:block;box-sizing:border-box;flex:0 0 100%;width:100%;height:100%;padding:7%;object-fit:contain;scroll-snap-align:center}.hero-gallery-pagination{position:relative;z-index:2;bottom:auto;left:auto;display:flex;gap:10px;margin-top:-14px;transform:none}.hero-page{width:42px;height:6px;padding:0;border:0;border-radius:2px;background:rgba(255,255,255,.48);cursor:pointer;transition:width .2s,background .2s}.hero-page[aria-current="true"]{width:68px;background:#fff}.hero-page:hover{background:rgba(255,255,255,.9)}@media(max-width:760px){.hero{min-height:calc(100svh - 62px);padding:52px 20px 26px}.hero-copy h1{font-size:clamp(15px,4.3vw,64px)}.hero-gallery{width:100%;height:300px}.hero-gallery img{padding:5%}.hero-gallery-pagination{margin-top:-8px}}
+    .hero-copy{position:absolute;top:50%;left:50%;z-index:2;display:flex;justify-content:center;width:100%;transform:translate(-50%,-50%);text-align:center}.hero-media{margin-top:auto}.hero h1 em{display:inline-block;font-size:calc(1em + 8px);line-height:.9}.hero-gallery img{padding:10%}.hero-gallery-pagination{margin-top:-24px}.project-title{display:flex;align-items:center;gap:10px;margin:12px 0 20px}.project-title h3{margin:0}.project-icon{width:36px;height:36px;flex:0 0 36px;border-radius:6px;object-fit:cover}.text-link .link-icon{width:20px;height:20px;flex:0 0 20px;object-fit:contain}.text-link.with-icon{gap:8px}.project-viewport{margin:0;padding:0;overflow:visible}.project-track{flex-direction:column;gap:24px;overflow:visible;padding:0;scroll-snap-type:none}.project-card{width:100%;flex:0 0 auto;scroll-margin-top:92px}.project-card:not(.is-active){display:none}.project-card.is-active{animation:project-card-in .28s ease-out}@keyframes project-card-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}#projects{position:relative}#projects .project-pagination{position:absolute;top:318px;right:-50px;z-index:3;display:flex;flex-direction:column;gap:11px;align-items:center}#projects .project-page{width:5px;height:37px;padding:0;border:0;border-radius:2px;background:rgba(95,144,240,.22);cursor:pointer;transition:height .2s,background .2s}#projects .project-page[aria-current="true"]{height:62px;background:var(--mint)}#projects .project-page:hover{background:rgba(95,144,240,.7)}@media(max-width:1280px){#projects .project-pagination{right:-28px}}@media(max-width:760px){.hero-gallery img{padding:8.5%}.hero-gallery-pagination{margin-top:-16px}.project-icon{width:32px;height:32px;flex-basis:32px}.project-card{flex-basis:auto}#projects .project-pagination{position:static;flex-direction:row;justify-content:center;margin-top:22px;gap:9px}#projects .project-page{width:30px;height:5px}#projects .project-page[aria-current="true"]{width:52px;height:5px}}
+    footer .footer-meta a,footer .footer-meta .footer-phone{border-bottom:0;font-weight:400;text-decoration:none}.contact-item{display:flex;align-items:center;gap:9px;font-weight:400}.contact-icon{width:19px;height:19px;flex:0 0 19px;object-fit:contain}.hero{background:#BDF8FC;color:#17233F}.hero:before{background:rgba(95,144,240,.12)}.hero .orbit{border-color:rgba(95,144,240,.2)}.hero em{color:#5F90F0}.hero em:after{background:#5F90F0}.hero-page{background:rgba(95,144,240,.28)}.hero-page[aria-current="true"]{background:#5F90F0}.hero-page:hover{background:rgba(95,144,240,.6)}
+    :root{--mint:#5F90F0}.hero{background:#BDF8FC;color:#17233F}.hero:before{background:rgba(95,144,240,.12)}.hero .orbit{border-color:rgba(95,144,240,.28)}.hero em{color:#5F90F0}.hero em:after{background:#5F90F0}.hero-page{background:rgba(95,144,240,.32)}.hero-page[aria-current="true"]{background:#5F90F0}.hero-page:hover{background:rgba(95,144,240,.65)}.project-visual{background:#EEF3FF}.screen,.game-visual{background:#5F90F0}.screen{box-shadow:0 20px 50px rgba(95,144,240,.22)}.map{background:radial-gradient(circle at 42% 45%,rgba(95,144,240,.4),transparent 5%),linear-gradient(115deg,transparent 49%,rgba(255,255,255,.08) 50%,transparent 51%)}.screen-panel span,.progress i{color:#5F90F0;background:#5F90F0}.skill-icon{border-color:rgba(95,144,240,.25);color:#5F90F0}.game-visual.light{background:#EEF3FF;color:#5F90F0}#projects .project-page{background:rgba(95,144,240,.25)}#projects .project-page:hover{background:rgba(95,144,240,.72)}
+    .skill-icon img{display:block;width:30px;height:30px;object-fit:contain}.skill-card:first-child .skill-icon img{transform:translateX(-2px)}
+    .hero{display:grid;grid-template-columns:minmax(0,min(835px,52vw)) minmax(0,1fr);grid-template-rows:1fr;gap:48px;align-items:start;justify-items:stretch;min-height:calc(100svh - 72px);padding:84px max(5vw,calc((100vw - 1724px)/2)) 88px;text-align:left}.hero-copy{position:relative;top:auto;left:auto;z-index:2;display:flex;grid-column:2;grid-row:1;align-items:center;justify-content:flex-start;align-self:start;width:auto;height:min(512px,31.9vw);margin-top:0;transform:none;text-align:left}.hero-copy h1{max-width:590px;font-size:clamp(40px,3.35vw,64px);line-height:1.32;white-space:normal;letter-spacing:-.065em}.hero-copy h1 .hero-line-break{display:block}.hero-media{position:relative;z-index:1;grid-column:1;grid-row:1;align-self:start;justify-self:start;width:100%;max-width:850px;margin:0;padding-bottom:44px}.hero-gallery{width:100%;height:auto;aspect-ratio:1.63}.hero-gallery img{padding:0;object-fit:contain}.hero-gallery-pagination{justify-content:center;margin-top:46px}@media(max-width:960px){.hero{display:flex;flex-direction:column;justify-content:flex-start;gap:34px;align-items:stretch;min-height:calc(100svh - 62px);padding:54px 20px 34px}.hero-copy{order:1;display:block;align-self:stretch;height:auto;margin:0;text-align:center}.hero-copy h1{max-width:none;font-size:clamp(28px,7vw,48px);line-height:1.2}.hero-copy h1 .hero-line-break{display:inline}.hero-media{order:2;align-self:center;width:min(100%,720px);padding-bottom:24px}.hero-gallery-pagination{margin-top:12px}}
+    .hero-gallery{opacity:1}
+
+    /* Centered introduction with project cards immediately below. */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 320px;
+      padding: 64px 24px;
+      place-items: center;
+      text-align: center;
+    }
+    .hero-copy {
+      position: relative;
+      grid-column: auto;
+      grid-row: auto;
+      align-self: center;
+      justify-self: center;
+      width: fit-content;
+      height: auto;
+      text-align: left;
+    }
+    .hero-copy h1 {
+      max-width: none;
+      font-size: clamp(36px, 3.35vw, 64px);
+      line-height: 1.32;
+    }
+    #projects {
+      width: calc(100% - 80px);
+      max-width: 1264px;
+      margin: 0 auto;
+      padding: 36px 0 100px;
+    }
+    .project-section-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    #projects .project-viewport {position: relative;max-width: 1200px;margin: 0 64px 0 0;}
+    #projects .project-pagination {top: 50%;right: -36px;transform: translateY(-50%);}
+    @media (max-width: 960px) {
+      .hero {min-height: 280px;padding: 60px 20px;}
+      .hero-copy {display: block;align-self: center;}
+      .hero-copy h1 {font-size: clamp(28px, 5vw, 48px);}
+      #projects {width: calc(100% - 48px);padding-top: 32px;}
+      #projects .project-viewport {margin-right: 24px;}
+      #projects .project-pagination {right: -18px;}
+    }
+    @media (max-width: 760px) {
+      .hero {min-height: 250px;padding: 48px 20px;}
+      .hero-copy h1 {font-size: clamp(26px, 6.8vw, 40px);}
+      #projects {width: auto;margin-right: 20px;margin-left: 20px;padding-top: 28px;padding-bottom: 72px;}
+      #projects .project-viewport {display: flex;flex-direction: column;margin-right: 0;}
+      #projects .project-pagination {position: static;order: 2;transform: none;}
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .skill-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px;
+      border-radius: 16px;
+      background: rgba(95,144,240,.07);
+    }
+    .skill-card h3 {margin: 6px 0 0;font-size: 20px;}
+    .skill-card p {margin: 0;color: #505552;font-size: 15px;}
+    @media (min-width: 761px) and (max-width: 1099px) {
+      .skill-grid {grid-template-columns: repeat(6, minmax(0, 1fr));}
+      .skill-card {grid-column: span 2;}
+      .skill-card:nth-child(4) {grid-column: 2 / span 2;}
+    }
+    @media (max-width: 760px) {
+      .skill-grid {grid-template-columns: minmax(0, 1fr);}
+      .skill-card {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 4px 14px;
+        align-items: center;
+        padding: 20px;
+      }
+      .skill-icon {grid-row: span 2;}
+      .skill-card h3 {margin: 0;}
+    }
+
+    .steam-caption {margin: -24px 0 20px;color: #596171;font-size: 14px;}
+    .steam-playtime {display: flex;flex-direction: column;align-items: stretch;gap: 16px;}
+    .steam-games {
+      margin: 0;padding: 0;list-style: none;
+      border: 1px solid #e3e9f3;border-radius: 14px;background: #f8faff;
+    }
+    .steam-games li {
+      display: grid;grid-template-columns: 3ch clamp(72px, 14vw, 112px) minmax(0,1fr);
+      align-items: center;gap: 16px;padding: 16px 20px;
+    }
+    .steam-games li + li {border-top: 1px solid #e3e9f3;}
+    .steam-thumbnail {display: block;width: 100%;height: auto;border-radius: 5px;}
+    .steam-game-info {display: flex;flex-wrap: wrap;gap: 3px 16px;}
+    .steam-game-info strong {flex-basis: 100%;overflow-wrap: anywhere;}
+    .steam-rank {color: #45638e;font-variant-numeric: tabular-nums;}
+    .steam-duration, .steam-achievements {color: #354869;font-size: 14px;white-space: nowrap;font-variant-numeric: tabular-nums;}
+    .steam-toggle[aria-expanded="false"] + .steam-games li:nth-child(n+4) {display: none;}
+    .steam-toggle[aria-expanded="true"] + .steam-games {
+      max-height: min(26rem, 58vh);overflow-y: auto;scrollbar-gutter: stable;
+    }
+    .steam-toggle {
+      order: 1;align-self: center;padding: 10px 18px;border: 1px solid #cbd9ee;
+      border-radius: 8px;background: #fff;color: #17233f;font: inherit;cursor: pointer;
+    }
+    .steam-toggle:hover {background: #eef4ff;}
+    @media (max-width: 760px) {
+      .steam-caption {margin-top: -14px;}
+      .steam-games li {gap: 10px;padding: 14px 12px;}
+    }
+  </style>
+</head>
+<body class="">
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">L</span><span>LEE KIHYEON</span></a><nav aria-label="페이지 이동"><a class="active" href="index.html">메인 페이지</a><a href="resume.html">이력서</a><a href="cover-letter.html">자기소개서</a></nav></header>
+  <main>
+    <section class="hero" id="top"><i class="orbit one"></i><i class="orbit two"></i><div class="hero-copy"><h1 class="">프로젝트의 <em>토대</em>,<br>기획자 이기현입니다.</h1></div></section>
+    <section class="section" id="projects" aria-labelledby="projectSectionTitle">
+      <h2 class="project-section-title" id="projectSectionTitle">프로젝트 경험</h2>
+      <div class="project-viewport">
+        <div class="project-pagination" aria-label="프로젝트 선택">
+          <button class="project-page" type="button" data-project-page="0" aria-label="PROJECT 01 More Must Mush 보기" aria-current="true"></button>
+          <button class="project-page" type="button" data-project-page="1" aria-label="PROJECT 02 High Num 보기" aria-current="false"></button>
+          <button class="project-page" type="button" data-project-page="2" aria-label="PROJECT 03 마인스톡 보기" aria-current="false"></button>
+        </div>
+        <div class="project-track" id="projectTrack">
+          <article class="project-card is-active" aria-hidden="false">
+            <div class="project-visual has-image">
+              <div class="visual-label">MORE MUST MUSH</div>
+              <img class="project-screenshot" src="images/more-must-mush.png" alt="More Must Mush 버섯 채집 플레이 화면">
+            </div>
+            <div class="project-info">
+              <p class="project-index">PROJECT 01</p>
+              <div class="project-title"><h3>More Must Mush</h3></div>
+              <p class="project-summary">5인 프로젝트, Unity 기반 인크리멘탈 게임</p>
+              <dl>
+                <div><dt>진행 기간</dt><dd>2026.09 ~ 2026.11</dd></div>
+                <div><dt>담당 역할</dt><dd>허들 구간 기획 · 프로그래밍</dd></div>
+                <div>
+                  <dt>결과물</dt>
+                  <dd>
+                    <a href="https://minsung0421.itch.io/moremustmush" target="_blank" rel="noopener noreferrer">itch.io 출시 ↗</a><br>
+                    <a href="https://drive.google.com/file/d/1-B-OJGYaxm7MP7AesrlG05VeEqw1gdjW/view?usp=drive_link" target="_blank" rel="noopener noreferrer">단기 콘텐츠 제안서 ↗</a>
+                  </dd>
+                </div>
+              </dl>
+              <a class="text-link with-icon" href="https://minsung0421.itch.io/moremustmush" target="_blank" rel="noopener noreferrer"><img class="link-icon" src="images/itch-icon.png" alt="">itch.io에서 플레이하기 ↗</a>
+            </div>
+          </article>
+          <article class="project-card" aria-hidden="true"><div class="project-visual has-image"><div class="visual-label">HIGHNUM</div><img class="project-screenshot" src="images/highnum.png" alt="하이넘 게임 플레이 화면"></div><div class="project-info"><p class="project-index">PROJECT 02</p><div class="project-title"><img class="project-icon" src="images/highnum-icon.png" alt="하이넘 아이콘"><h3>High Num</h3></div><p class="project-summary">5인 프로젝트, Unity 기반 로그라이크 게임</p><dl><div><dt>진행 기간</dt><dd>2026.08 ~ 2026.09</dd></div><div><dt>담당 역할</dt><dd>시스템 기획 · 프로그래밍</dd></div><div><dt>결과물</dt><dd><a href="https://panasaga.itch.io/highnum" target="_blank" rel="noopener noreferrer">itch.io 출시 ↗</a><br><a href="https://drive.google.com/file/d/1bH8mo7WPFVuDRl3oOy-CSsLxg3vRgLzZ/view?usp=drive_link" target="_blank" rel="noopener noreferrer">이벤트 및 보상 시스템 기획서 ↗</a><br><a href="https://drive.google.com/file/d/1QoIE6mO0nk5Xbg2mynd-JQXiUhP5mNI3/view?usp=drive_link" target="_blank" rel="noopener noreferrer">데이터 테이블 구조도 ↗</a></dd></div></dl><a class="text-link with-icon" href="https://panasaga.itch.io/highnum" target="_blank" rel="noopener noreferrer"><img class="link-icon" src="images/itch-icon.png" alt="">itch.io에서 플레이하기 ↗</a></div></article>
+          <article class="project-card" aria-hidden="true"><div class="project-visual has-image"><div class="visual-label">MINESTOCK</div><img class="project-screenshot" src="images/minestock.png" alt="마인스톡 게임 플레이 화면"></div><div class="project-info"><p class="project-index">PROJECT 03</p><div class="project-title"><img class="project-icon" src="images/minestock-icon.png" alt="마인스톡 아이콘"><h3>마인스톡</h3></div><p class="project-summary">3인 프로젝트, Unity 기반 클리커 게임</p><dl><div><dt>진행 기간</dt><dd>2026.07</dd></div><div><dt>담당 역할</dt><dd>이미지 리소스 제작 · 사운드 리소스 제작</dd></div><div><dt>결과물</dt><dd><a href="https://docs.google.com/spreadsheets/d/14z6vJ1G5oFnON3kpvcNvYBlzzcKoESQh-5h1Ldtansw/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">리소스 명세서 ↗</a><br><a href="https://drive.google.com/drive/folders/1u8IeS9hOO1J9t3b3Bjmz3twvjLvbykMA?usp=drive_link" target="_blank" rel="noopener noreferrer">리소스 모음 폴더 ↗</a></dd></div></dl></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading"><div><p class="eyebrow">CAPABILITIES</p><h2 id="skills-title">보유 기술</h2></div></div>
+      <div class="skill-grid">
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true"><img src="images/unity.png?v=2" alt=""></div>
+          <h3>Unity</h3>
+          <p>여러 Unity 프로젝트를 진행하며 엔진 조작법을 익혔습니다.</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true"><img src="images/powerpoint.svg" alt=""></div>
+          <h3>PowerPoint</h3>
+          <p>프로젝트 문서를 작성하며 PowerPoint와 Figma 사용법을 익혔습니다.</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true"><img src="images/excel.svg" alt=""></div>
+          <h3>Excel</h3>
+          <p>프로젝트의 데이터 테이블을 관리하며 Excel 사용법을 익혔습니다.</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true"><img src="images/ai-tool.svg" alt=""></div>
+          <h3>AI 도구</h3>
+          <p>바이브 코딩과 리소스 제작에 AI 도구를 활용했습니다.</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" aria-hidden="true"><img src="images/git.svg" alt=""></div>
+          <h3>Git</h3>
+          <p>팀 프로젝트에서 Git으로 변경 이력을 관리했습니다.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="games" aria-labelledby="games-title">
+      <div class="section-heading"><div><p class="eyebrow">STEAM PLAYTIME</p><h2 id="games-title">게임 경험</h2></div></div>
+      <p class="steam-caption">누적 플레이 시간 순 · 2026.11.04 기준</p>
+      <div class="steam-playtime">
+        <button type="button" class="steam-toggle" aria-expanded="false" aria-controls="steam-games">전체 190개 보기</button>
+        <ol class="steam-games" id="steam-games" role="list" aria-label="Steam 게임의 누적 플레이 시간과 도전 과제">
+          <li>
+            <span class="steam-rank" aria-hidden="true">01</span>
+            <img class="steam-thumbnail" src="images/steam/105600.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Terraria</strong>
+              <span class="steam-duration">플레이 시간 2,194.2시간</span>
+              <span class="steam-achievements">도전 과제 116/137</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">02</span>
+            <img class="steam-thumbnail" src="images/steam/582010.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Monster Hunter: World</strong>
+              <span class="steam-duration">플레이 시간 1,492시간</span>
+              <span class="steam-achievements">도전 과제 77/100</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">03</span>
+            <img class="steam-thumbnail" src="images/steam/730.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Counter-Strike 2</strong>
+              <span class="steam-duration">플레이 시간 1,469.6시간</span>
+              <span class="steam-achievements">도전 과제 1/1</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">04</span>
+            <img class="steam-thumbnail" src="images/steam/578080.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>PUBG: BATTLEGROUNDS</strong>
+              <span class="steam-duration">플레이 시간 1,059.3시간</span>
+              <span class="steam-achievements">도전 과제 33/37</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">05</span>
+            <img class="steam-thumbnail" src="images/steam/1281930.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>tModLoader</strong>
+              <span class="steam-duration">플레이 시간 1,043.6시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">06</span>
+            <img class="steam-thumbnail" src="images/steam/271590.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Grand Theft Auto V 레거시</strong>
+              <span class="steam-duration">플레이 시간 999.4시간</span>
+              <span class="steam-achievements">도전 과제 40/77</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">07</span>
+            <img class="steam-thumbnail" src="images/steam/250900.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>The Binding of Isaac: Rebirth</strong>
+              <span class="steam-duration">플레이 시간 884.1시간</span>
+              <span class="steam-achievements">도전 과제 641/641</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">08</span>
+            <img class="steam-thumbnail" src="images/steam/1973530.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Limbus Company</strong>
+              <span class="steam-duration">플레이 시간 881.7시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">09</span>
+            <img class="steam-thumbnail" src="images/steam/49520.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Borderlands 2</strong>
+              <span class="steam-duration">플레이 시간 860.5시간</span>
+              <span class="steam-achievements">도전 과제 75/75</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">10</span>
+            <img class="steam-thumbnail" src="images/steam/359550.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>톰 클랜시의 레인보우식스 시즈</strong>
+              <span class="steam-duration">플레이 시간 829.8시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">11</span>
+            <img class="steam-thumbnail" src="images/steam/646570.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Slay the Spire</strong>
+              <span class="steam-duration">플레이 시간 754.9시간</span>
+              <span class="steam-achievements">도전 과제 46/46</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">12</span>
+            <img class="steam-thumbnail" src="images/steam/1049590.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>이터널 리턴</strong>
+              <span class="steam-duration">플레이 시간 627.5시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">13</span>
+            <img class="steam-thumbnail" src="images/steam/1085660.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>데스티니 가디언즈</strong>
+              <span class="steam-duration">플레이 시간 518.8시간</span>
+              <span class="steam-achievements">도전 과제 18/23</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">14</span>
+            <img class="steam-thumbnail" src="images/steam/453480.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Shadowverse</strong>
+              <span class="steam-duration">플레이 시간 253.2시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">15</span>
+            <img class="steam-thumbnail" src="images/steam/113200.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>The Binding of Isaac</strong>
+              <span class="steam-duration">플레이 시간 231.3시간</span>
+              <span class="steam-achievements">도전 과제 85/99</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">16</span>
+            <img class="steam-thumbnail" src="images/steam/239140.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Dying Light</strong>
+              <span class="steam-duration">플레이 시간 172.8시간</span>
+              <span class="steam-achievements">도전 과제 53/78</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">17</span>
+            <img class="steam-thumbnail" src="images/steam/550.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Left 4 Dead 2</strong>
+              <span class="steam-duration">플레이 시간 168.8시간</span>
+              <span class="steam-achievements">도전 과제 46/101</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">18</span>
+            <img class="steam-thumbnail" src="images/steam/3557620.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>블루 아카이브</strong>
+              <span class="steam-duration">플레이 시간 163.2시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">19</span>
+            <img class="steam-thumbnail" src="images/steam/1623730.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Palworld / 팰월드</strong>
+              <span class="steam-duration">플레이 시간 133.7시간</span>
+              <span class="steam-achievements">도전 과제 12/75</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">20</span>
+            <img class="steam-thumbnail" src="images/steam/977950.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>불과 얼음의 춤 (A Dance of Fire and Ice)</strong>
+              <span class="steam-duration">플레이 시간 119.3시간</span>
+              <span class="steam-achievements">도전 과제 47/47</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">21</span>
+            <img class="steam-thumbnail" src="images/steam/1245620.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>ELDEN RING</strong>
+              <span class="steam-duration">플레이 시간 118.5시간</span>
+              <span class="steam-achievements">도전 과제 33/42</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">22</span>
+            <img class="steam-thumbnail" src="images/steam/812140.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Assassin&#x27;s Creed Odyssey</strong>
+              <span class="steam-duration">플레이 시간 112.9시간</span>
+              <span class="steam-achievements">도전 과제 45/93</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">23</span>
+            <img class="steam-thumbnail" src="images/steam/753420.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Dungreed</strong>
+              <span class="steam-duration">플레이 시간 106.6시간</span>
+              <span class="steam-achievements">도전 과제 22/24</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">24</span>
+            <img class="steam-thumbnail" src="images/steam/298110.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Far Cry 4</strong>
+              <span class="steam-duration">플레이 시간 79.2시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">25</span>
+            <img class="steam-thumbnail" src="images/steam/960170.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>DJMAX RESPECT V</strong>
+              <span class="steam-duration">플레이 시간 78.5시간</span>
+              <span class="steam-achievements">도전 과제 61/288</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">26</span>
+            <img class="steam-thumbnail" src="images/steam/211820.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Starbound</strong>
+              <span class="steam-duration">플레이 시간 77.7시간</span>
+              <span class="steam-achievements">도전 과제 22/51</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">27</span>
+            <img class="steam-thumbnail" src="images/steam/397540.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>보더랜드 3</strong>
+              <span class="steam-duration">플레이 시간 76.4시간</span>
+              <span class="steam-achievements">도전 과제 39/81</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">28</span>
+            <img class="steam-thumbnail" src="images/steam/1446780.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>MONSTER HUNTER RISE</strong>
+              <span class="steam-duration">플레이 시간 76.4시간</span>
+              <span class="steam-achievements">도전 과제 22/100</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">29</span>
+            <img class="steam-thumbnail" src="images/steam/1621690.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Core Keeper</strong>
+              <span class="steam-duration">플레이 시간 72.8시간</span>
+              <span class="steam-achievements">도전 과제 21/59</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">30</span>
+            <img class="steam-thumbnail" src="images/steam/774171.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Muse Dash</strong>
+              <span class="steam-duration">플레이 시간 69.9시간</span>
+              <span class="steam-achievements">도전 과제 29/39</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">31</span>
+            <img class="steam-thumbnail" src="images/steam/2868840.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Slay the Spire 2</strong>
+              <span class="steam-duration">플레이 시간 68.7시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">32</span>
+            <img class="steam-thumbnail" src="images/steam/924970.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Back 4 Blood</strong>
+              <span class="steam-duration">플레이 시간 66.8시간</span>
+              <span class="steam-achievements">도전 과제 41/93</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">33</span>
+            <img class="steam-thumbnail" src="images/steam/72850.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>The Elder Scrolls V: Skyrim</strong>
+              <span class="steam-duration">플레이 시간 63.5시간</span>
+              <span class="steam-achievements">도전 과제 16/75</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">34</span>
+            <img class="steam-thumbnail" src="images/steam/1217060.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Gunfire Reborn</strong>
+              <span class="steam-duration">플레이 시간 62.3시간</span>
+              <span class="steam-achievements">도전 과제 65/134</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">35</span>
+            <img class="steam-thumbnail" src="images/steam/322330.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Don&#x27;t Starve Together</strong>
+              <span class="steam-duration">플레이 시간 55.5시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">36</span>
+            <img class="steam-thumbnail" src="images/steam/1761390.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>하츠네 미쿠 Project DIVA MEGA39’s+</strong>
+              <span class="steam-duration">플레이 시간 52.1시간</span>
+              <span class="steam-achievements">도전 과제 37/54</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">37</span>
+            <img class="steam-thumbnail" src="images/steam/252490.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Rust</strong>
+              <span class="steam-duration">플레이 시간 49.3시간</span>
+              <span class="steam-achievements">도전 과제 7/116</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">38</span>
+            <img class="steam-thumbnail" src="images/steam/4000.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Garry&#x27;s Mod</strong>
+              <span class="steam-duration">플레이 시간 45.8시간</span>
+              <span class="steam-achievements">도전 과제 6/29</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">39</span>
+            <img class="steam-thumbnail" src="images/steam/1091500.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Cyberpunk 2077</strong>
+              <span class="steam-duration">플레이 시간 43.5시간</span>
+              <span class="steam-achievements">도전 과제 22/57</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">40</span>
+            <img class="steam-thumbnail" src="images/steam/546050.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Puyo Puyo™Tetris®</strong>
+              <span class="steam-duration">플레이 시간 41.8시간</span>
+              <span class="steam-achievements">도전 과제 27/42</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">41</span>
+            <img class="steam-thumbnail" src="images/steam/2246340.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Monster Hunter Wilds</strong>
+              <span class="steam-duration">플레이 시간 35.8시간</span>
+              <span class="steam-achievements">도전 과제 21/50</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">42</span>
+            <img class="steam-thumbnail" src="images/steam/391220.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Rise of the Tomb Raider</strong>
+              <span class="steam-duration">플레이 시간 32.8시간</span>
+              <span class="steam-achievements">도전 과제 61/143</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">43</span>
+            <img class="steam-thumbnail" src="images/steam/247080.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Crypt of the NecroDancer</strong>
+              <span class="steam-duration">플레이 시간 27.5시간</span>
+              <span class="steam-achievements">도전 과제 5/61</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">44</span>
+            <img class="steam-thumbnail" src="images/steam/1562700.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>산나비</strong>
+              <span class="steam-duration">플레이 시간 26.7시간</span>
+              <span class="steam-achievements">도전 과제 21/21</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">45</span>
+            <img class="steam-thumbnail" src="images/steam/391540.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Undertale</strong>
+              <span class="steam-duration">플레이 시간 25.8시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">46</span>
+            <img class="steam-thumbnail" src="images/steam/444090.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Paladins</strong>
+              <span class="steam-duration">플레이 시간 25.4시간</span>
+              <span class="steam-achievements">도전 과제 27/58</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">47</span>
+            <img class="steam-thumbnail" src="images/steam/200900.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Cave Story+</strong>
+              <span class="steam-duration">플레이 시간 25.3시간</span>
+              <span class="steam-achievements">도전 과제 49/76</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">48</span>
+            <img class="steam-thumbnail" src="images/steam/264710.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>서브노티카</strong>
+              <span class="steam-duration">플레이 시간 21.1시간</span>
+              <span class="steam-achievements">도전 과제 4/17</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">49</span>
+            <img class="steam-thumbnail" src="images/steam/648800.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Raft</strong>
+              <span class="steam-duration">플레이 시간 21.1시간</span>
+              <span class="steam-achievements">도전 과제 41/104</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">50</span>
+            <img class="steam-thumbnail" src="images/steam/371660.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Far Cry Primal</strong>
+              <span class="steam-duration">플레이 시간 19.9시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">51</span>
+            <img class="steam-thumbnail" src="images/steam/322170.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Geometry Dash</strong>
+              <span class="steam-duration">플레이 시간 19.8시간</span>
+              <span class="steam-achievements">도전 과제 54/547</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">52</span>
+            <img class="steam-thumbnail" src="images/steam/12120.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Grand Theft Auto: San Andreas</strong>
+              <span class="steam-duration">플레이 시간 19.6시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">53</span>
+            <img class="steam-thumbnail" src="images/steam/552520.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Far Cry 5</strong>
+              <span class="steam-duration">플레이 시간 19.6시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">54</span>
+            <img class="steam-thumbnail" src="images/steam/251570.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>7 Days to Die</strong>
+              <span class="steam-duration">플레이 시간 18.9시간</span>
+              <span class="steam-achievements">도전 과제 20/43</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">55</span>
+            <img class="steam-thumbnail" src="images/steam/331600.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>ONE PIECE PIRATE WARRIORS 3</strong>
+              <span class="steam-duration">플레이 시간 18.2시간</span>
+              <span class="steam-achievements">도전 과제 25/40</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">56</span>
+            <img class="steam-thumbnail" src="images/steam/381210.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Dead by Daylight</strong>
+              <span class="steam-duration">플레이 시간 16.9시간</span>
+              <span class="steam-achievements">도전 과제 5/311</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">57</span>
+            <img class="steam-thumbnail" src="images/steam/204360.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Castle Crashers</strong>
+              <span class="steam-duration">플레이 시간 16.3시간</span>
+              <span class="steam-achievements">도전 과제 6/12</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">58</span>
+            <img class="steam-thumbnail" src="images/steam/221640.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Super Hexagon</strong>
+              <span class="steam-duration">플레이 시간 14.9시간</span>
+              <span class="steam-achievements">도전 과제 6/6</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">59</span>
+            <img class="steam-thumbnail" src="images/steam/2507950.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Delta Force</strong>
+              <span class="steam-duration">플레이 시간 14.9시간</span>
+              <span class="steam-achievements">도전 과제 4/53</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">60</span>
+            <img class="steam-thumbnail" src="images/steam/2436940.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>세피리아</strong>
+              <span class="steam-duration">플레이 시간 14.8시간</span>
+              <span class="steam-achievements">도전 과제 12/27</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">61</span>
+            <img class="steam-thumbnail" src="images/steam/736260.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Baba Is You</strong>
+              <span class="steam-duration">플레이 시간 14.6시간</span>
+              <span class="steam-achievements">도전 과제 2/18</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">62</span>
+            <img class="steam-thumbnail" src="images/steam/245170.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Skullgirls 2nd Encore</strong>
+              <span class="steam-duration">플레이 시간 14.2시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">63</span>
+            <img class="steam-thumbnail" src="images/steam/239070.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Hammerwatch</strong>
+              <span class="steam-duration">플레이 시간 13.2시간</span>
+              <span class="steam-achievements">도전 과제 5/38</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">64</span>
+            <img class="steam-thumbnail" src="images/steam/1966720.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Lethal Company</strong>
+              <span class="steam-duration">플레이 시간 12.7시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">65</span>
+            <img class="steam-thumbnail" src="images/steam/2288630.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>태고의 달인 쿵딱! 원더풀 페스티벌</strong>
+              <span class="steam-duration">플레이 시간 12.1시간</span>
+              <span class="steam-achievements">도전 과제 24/33</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">66</span>
+            <img class="steam-thumbnail" src="images/steam/1174180.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Red Dead Redemption 2</strong>
+              <span class="steam-duration">플레이 시간 12시간</span>
+              <span class="steam-achievements">도전 과제 4/51</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">67</span>
+            <img class="steam-thumbnail" src="images/steam/70300.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>VVVVVV</strong>
+              <span class="steam-duration">플레이 시간 11.4시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">68</span>
+            <img class="steam-thumbnail" src="images/steam/4078200.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>산 먹는 드워프</strong>
+              <span class="steam-duration">플레이 시간 10.9시간</span>
+              <span class="steam-achievements">도전 과제 7/21</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">69</span>
+            <img class="steam-thumbnail" src="images/steam/3430470.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>PLATiNA :: LAB</strong>
+              <span class="steam-duration">플레이 시간 10.8시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">70</span>
+            <img class="steam-thumbnail" src="images/steam/8930.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Sid Meier&#x27;s Civilization V</strong>
+              <span class="steam-duration">플레이 시간 10.6시간</span>
+              <span class="steam-achievements">도전 과제 3/286</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">71</span>
+            <img class="steam-thumbnail" src="images/steam/431960.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Wallpaper Engine</strong>
+              <span class="steam-duration">플레이 시간 10.6시간</span>
+              <span class="steam-achievements">도전 과제 5/17</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">72</span>
+            <img class="steam-thumbnail" src="images/steam/232090.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Killing Floor 2</strong>
+              <span class="steam-duration">플레이 시간 10.3시간</span>
+              <span class="steam-achievements">도전 과제 14/307</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">73</span>
+            <img class="steam-thumbnail" src="images/steam/945360.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Among Us</strong>
+              <span class="steam-duration">플레이 시간 10.2시간</span>
+              <span class="steam-achievements">도전 과제 9/33</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">74</span>
+            <img class="steam-thumbnail" src="images/steam/1238810.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Battlefield™ V</strong>
+              <span class="steam-duration">플레이 시간 9.1시간</span>
+              <span class="steam-achievements">도전 과제 5/21</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">75</span>
+            <img class="steam-thumbnail" src="images/steam/203160.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Tomb Raider</strong>
+              <span class="steam-duration">플레이 시간 8.6시간</span>
+              <span class="steam-achievements">도전 과제 16/50</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">76</span>
+            <img class="steam-thumbnail" src="images/steam/398030.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Old School Musical</strong>
+              <span class="steam-duration">플레이 시간 8.6시간</span>
+              <span class="steam-achievements">도전 과제 3/13</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">77</span>
+            <img class="steam-thumbnail" src="images/steam/231430.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Company of Heroes 2</strong>
+              <span class="steam-duration">플레이 시간 8.1시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">78</span>
+            <img class="steam-thumbnail" src="images/steam/477160.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Human Fall Flat</strong>
+              <span class="steam-duration">플레이 시간 8시간</span>
+              <span class="steam-achievements">도전 과제 29/155</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">79</span>
+            <img class="steam-thumbnail" src="images/steam/813820.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Realm Royale Reforged</strong>
+              <span class="steam-duration">플레이 시간 7.9시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">80</span>
+            <img class="steam-thumbnail" src="images/steam/261640.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Borderlands: The Pre-Sequel</strong>
+              <span class="steam-duration">플레이 시간 7.8시간</span>
+              <span class="steam-achievements">도전 과제 6/63</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">81</span>
+            <img class="steam-thumbnail" src="images/steam/40800.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Super Meat Boy</strong>
+              <span class="steam-duration">플레이 시간 7.8시간</span>
+              <span class="steam-achievements">도전 과제 2/48</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">82</span>
+            <img class="steam-thumbnail" src="images/steam/1282270.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Strinova</strong>
+              <span class="steam-duration">플레이 시간 7.3시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">83</span>
+            <img class="steam-thumbnail" src="images/steam/322500.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>SUPERHOT</strong>
+              <span class="steam-duration">플레이 시간 6.3시간</span>
+              <span class="steam-achievements">도전 과제 13/26</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">84</span>
+            <img class="steam-thumbnail" src="images/steam/63380.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Sniper Elite V2</strong>
+              <span class="steam-duration">플레이 시간 6.1시간</span>
+              <span class="steam-achievements">도전 과제 14/47</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">85</span>
+            <img class="steam-thumbnail" src="images/steam/570.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Dota 2</strong>
+              <span class="steam-duration">플레이 시간 5.7시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">86</span>
+            <img class="steam-thumbnail" src="images/steam/1817070.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Marvel’s Spider-Man Remastered</strong>
+              <span class="steam-duration">플레이 시간 5.7시간</span>
+              <span class="steam-achievements">도전 과제 6/78</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">87</span>
+            <img class="steam-thumbnail" src="images/steam/311690.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Enter the Gungeon</strong>
+              <span class="steam-duration">플레이 시간 5.6시간</span>
+              <span class="steam-achievements">도전 과제 1/54</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">88</span>
+            <img class="steam-thumbnail" src="images/steam/346110.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>ARK: Survival Evolved</strong>
+              <span class="steam-duration">플레이 시간 5.5시간</span>
+              <span class="steam-achievements">도전 과제 1/32</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">89</span>
+            <img class="steam-thumbnail" src="images/steam/269210.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Hero Siege</strong>
+              <span class="steam-duration">플레이 시간 5.4시간</span>
+              <span class="steam-achievements">도전 과제 9/135</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">90</span>
+            <img class="steam-thumbnail" src="images/steam/385770.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Time Clickers</strong>
+              <span class="steam-duration">플레이 시간 5.4시간</span>
+              <span class="steam-achievements">도전 과제 38/99</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">91</span>
+            <img class="steam-thumbnail" src="images/steam/218620.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>PAYDAY 2</strong>
+              <span class="steam-duration">플레이 시간 5.4시간</span>
+              <span class="steam-achievements">도전 과제 14/1342</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">92</span>
+            <img class="steam-thumbnail" src="images/steam/24240.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>PAYDAY: The Heist</strong>
+              <span class="steam-duration">플레이 시간 5.2시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">93</span>
+            <img class="steam-thumbnail" src="images/steam/698780.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Doki Doki Literature Club</strong>
+              <span class="steam-duration">플레이 시간 5.2시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">94</span>
+            <img class="steam-thumbnail" src="images/steam/1172470.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Apex 레전드™</strong>
+              <span class="steam-duration">플레이 시간 5.1시간</span>
+              <span class="steam-achievements">도전 과제 4/12</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">95</span>
+            <img class="steam-thumbnail" src="images/steam/823130.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Totally Accurate Battlegrounds</strong>
+              <span class="steam-duration">플레이 시간 5.1시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">96</span>
+            <img class="steam-thumbnail" src="images/steam/247140.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Soundodger+</strong>
+              <span class="steam-duration">플레이 시간 5.1시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">97</span>
+            <img class="steam-thumbnail" src="images/steam/367520.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Hollow Knight</strong>
+              <span class="steam-duration">플레이 시간 5시간</span>
+              <span class="steam-achievements">도전 과제 6/63</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">98</span>
+            <img class="steam-thumbnail" src="images/steam/286160.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Tabletop Simulator</strong>
+              <span class="steam-duration">플레이 시간 5시간</span>
+              <span class="steam-achievements">도전 과제 1/26</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">99</span>
+            <img class="steam-thumbnail" src="images/steam/214190.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Minimum</strong>
+              <span class="steam-duration">플레이 시간 4.9시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">100</span>
+            <img class="steam-thumbnail" src="images/steam/1517290.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Battlefield™ 2042</strong>
+              <span class="steam-duration">플레이 시간 4.9시간</span>
+              <span class="steam-achievements">도전 과제 2/34</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">101</span>
+            <img class="steam-thumbnail" src="images/steam/398710.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Timberman</strong>
+              <span class="steam-duration">플레이 시간 4.7시간</span>
+              <span class="steam-achievements">도전 과제 6/20</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">102</span>
+            <img class="steam-thumbnail" src="images/steam/230410.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Warframe</strong>
+              <span class="steam-duration">플레이 시간 4.7시간</span>
+              <span class="steam-achievements">도전 과제 13/193</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">103</span>
+            <img class="steam-thumbnail" src="images/steam/17390.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Spore</strong>
+              <span class="steam-duration">플레이 시간 4.4시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">104</span>
+            <img class="steam-thumbnail" src="images/steam/2780980.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>LOCKDOWN Protocol</strong>
+              <span class="steam-duration">플레이 시간 4.3시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">105</span>
+            <img class="steam-thumbnail" src="images/steam/249050.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Dungeon of the ENDLESS™</strong>
+              <span class="steam-duration">플레이 시간 4.2시간</span>
+              <span class="steam-achievements">도전 과제 5/33</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">106</span>
+            <img class="steam-thumbnail" src="images/steam/504370.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Battlerite</strong>
+              <span class="steam-duration">플레이 시간 3.9시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">107</span>
+            <img class="steam-thumbnail" src="images/steam/219740.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Don&#x27;t Starve</strong>
+              <span class="steam-duration">플레이 시간 3.9시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">108</span>
+            <img class="steam-thumbnail" src="images/steam/750920.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Shadow of the Tomb Raider</strong>
+              <span class="steam-duration">플레이 시간 3.6시간</span>
+              <span class="steam-achievements">도전 과제 6/99</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">109</span>
+            <img class="steam-thumbnail" src="images/steam/739630.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Phasmophobia</strong>
+              <span class="steam-duration">플레이 시간 3.6시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">110</span>
+            <img class="steam-thumbnail" src="images/steam/1285190.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>보더랜드® 4</strong>
+              <span class="steam-duration">플레이 시간 3.3시간</span>
+              <span class="steam-achievements">도전 과제 1/63</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">111</span>
+            <img class="steam-thumbnail" src="images/steam/578850.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>64.0</strong>
+              <span class="steam-duration">플레이 시간 3.3시간</span>
+              <span class="steam-achievements">도전 과제 4/14</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">112</span>
+            <img class="steam-thumbnail" src="images/steam/3527290.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>PEAK</strong>
+              <span class="steam-duration">플레이 시간 3.1시간</span>
+              <span class="steam-achievements">도전 과제 9/64</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">113</span>
+            <img class="steam-thumbnail" src="images/steam/1802720.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>식스타 게이트: 스타트레일</strong>
+              <span class="steam-duration">플레이 시간 3시간</span>
+              <span class="steam-achievements">도전 과제 10/95</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">114</span>
+            <img class="steam-thumbnail" src="images/steam/1188930.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>크로노 아크</strong>
+              <span class="steam-duration">플레이 시간 3시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">115</span>
+            <img class="steam-thumbnail" src="images/steam/304930.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Unturned</strong>
+              <span class="steam-duration">플레이 시간 2.9시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">116</span>
+            <img class="steam-thumbnail" src="images/steam/250180.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>METAL SLUG 3</strong>
+              <span class="steam-duration">플레이 시간 2.8시간</span>
+              <span class="steam-achievements">도전 과제 14/30</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">117</span>
+            <img class="steam-thumbnail" src="images/steam/301640.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Zombie Army Trilogy</strong>
+              <span class="steam-duration">플레이 시간 2.8시간</span>
+              <span class="steam-achievements">도전 과제 16/68</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">118</span>
+            <img class="steam-thumbnail" src="images/steam/550650.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Black Squad</strong>
+              <span class="steam-duration">플레이 시간 2.8시간</span>
+              <span class="steam-achievements">도전 과제 8/36</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">119</span>
+            <img class="steam-thumbnail" src="images/steam/243870.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Tom Clancy&#x27;s Ghost Recon Phantoms - NA</strong>
+              <span class="steam-duration">플레이 시간 2.7시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">120</span>
+            <img class="steam-thumbnail" src="images/steam/221100.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>DayZ</strong>
+              <span class="steam-duration">플레이 시간 2.7시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">121</span>
+            <img class="steam-thumbnail" src="images/steam/240720.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Getting Over It with Bennett Foddy</strong>
+              <span class="steam-duration">플레이 시간 2.4시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">122</span>
+            <img class="steam-thumbnail" src="images/steam/4282500.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>hololive Dreams</strong>
+              <span class="steam-duration">플레이 시간 2.3시간</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">123</span>
+            <img class="steam-thumbnail" src="images/steam/938220.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>TAPSONIC BOLD</strong>
+              <span class="steam-duration">플레이 시간 2.3시간</span>
+              <span class="steam-achievements">도전 과제 4/69</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">124</span>
+            <img class="steam-thumbnail" src="images/steam/2709570.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Supermarket Together</strong>
+              <span class="steam-duration">플레이 시간 2.3시간</span>
+              <span class="steam-achievements">도전 과제 5/55</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">125</span>
+            <img class="steam-thumbnail" src="images/steam/755790.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Ring of Elysium</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">126</span>
+            <img class="steam-thumbnail" src="images/steam/278360.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>A Story About My Uncle</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">127</span>
+            <img class="steam-thumbnail" src="images/steam/774181.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>리듬 닥터 (Rhythm Doctor)</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">128</span>
+            <img class="steam-thumbnail" src="images/steam/207230.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Archeblade</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 14/77</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">129</span>
+            <img class="steam-thumbnail" src="images/steam/2717010.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>칼파: 코스믹 심포니(KALPA: Cosmic Symphony)</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">130</span>
+            <img class="steam-thumbnail" src="images/steam/223710.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Cry of Fear</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">131</span>
+            <img class="steam-thumbnail" src="images/steam/224260.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>No More Room in Hell</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 2/115</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">132</span>
+            <img class="steam-thumbnail" src="images/steam/3065170.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Monster Hunter Wilds Beta test</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">133</span>
+            <img class="steam-thumbnail" src="images/steam/1942280.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Brotato</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 13/94</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">134</span>
+            <img class="steam-thumbnail" src="images/steam/3971950.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>In Falsus</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 1/25</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">135</span>
+            <img class="steam-thumbnail" src="images/steam/304390.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>포 아너</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">136</span>
+            <img class="steam-thumbnail" src="images/steam/242760.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>The Forest</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 1/45</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">137</span>
+            <img class="steam-thumbnail" src="images/steam/527230.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>For The King</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 4/78</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">138</span>
+            <img class="steam-thumbnail" src="images/steam/1868140.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>데이브 더 다이버</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 6/43</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">139</span>
+            <img class="steam-thumbnail" src="images/steam/278890.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Angvik</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 9/21</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">140</span>
+            <img class="steam-thumbnail" src="images/steam/304050.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Trove</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">141</span>
+            <img class="steam-thumbnail" src="images/steam/4108000.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Machine Party</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 5/15</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">142</span>
+            <img class="steam-thumbnail" src="images/steam/4368350.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Silly Linguine Cat Simulator Deluxe Online</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 51/244</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">143</span>
+            <img class="steam-thumbnail" src="images/steam/222880.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Insurgency</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 1/100</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">144</span>
+            <img class="steam-thumbnail" src="images/steam/2060160.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>농부는 대체되었다</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 7/59</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">145</span>
+            <img class="steam-thumbnail" src="images/steam/657200.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Hand Simulator</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">146</span>
+            <img class="steam-thumbnail" src="images/steam/382490.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Relic Hunters Zero: Remix</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 1/44</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">147</span>
+            <img class="steam-thumbnail" src="images/steam/4465480.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Counter-Strike:Global Offensive</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">148</span>
+            <img class="steam-thumbnail" src="images/steam/1145360.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Hades</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">149</span>
+            <img class="steam-thumbnail" src="images/steam/366250.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>METAL SLUG</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 4/15</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">150</span>
+            <img class="steam-thumbnail" src="images/steam/374320.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>DARK SOULS™ III</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 1/43</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">151</span>
+            <img class="steam-thumbnail" src="images/steam/413150.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Stardew Valley</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">152</span>
+            <img class="steam-thumbnail" src="images/steam/623990.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Tom Clancy&#x27;s Rainbow Six Siege - Test Server</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">153</span>
+            <img class="steam-thumbnail" src="images/steam/319510.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Five Nights at Freddy&#x27;s</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">154</span>
+            <img class="steam-thumbnail" src="images/steam/332800.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Five Nights at Freddy&#x27;s 2</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">155</span>
+            <img class="steam-thumbnail" src="images/steam/1259790.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>뿌요뿌요™테트리스® 2</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 1/43</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">156</span>
+            <img class="steam-thumbnail" src="images/steam/207750.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Symphony</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 3/31</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">157</span>
+            <img class="steam-thumbnail" src="images/steam/2763740.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Revolution Idle</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 3/675</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">158</span>
+            <img class="steam-thumbnail" src="images/steam/294160.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Galcon 2</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 1/10</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">159</span>
+            <img class="steam-thumbnail" src="images/steam/328060.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Tales Runner</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 1/15</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">160</span>
+            <img class="steam-thumbnail" src="images/steam/650700.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Yume Nikki</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">161</span>
+            <img class="steam-thumbnail" src="images/steam/113400.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>APB Reloaded</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">162</span>
+            <img class="steam-thumbnail" src="images/steam/363970.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Clicker Heroes</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">163</span>
+            <img class="steam-thumbnail" src="images/steam/1817230.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Hi-Fi RUSH</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">164</span>
+            <img class="steam-thumbnail" src="images/steam/367570.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>oO</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">165</span>
+            <img class="steam-thumbnail" src="images/steam/1865780.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Downfall - A Slay the Spire Fan Expansion</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">166</span>
+            <img class="steam-thumbnail" src="images/steam/365720.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Skyrim Script Extender (SKSE)</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">167</span>
+            <img class="steam-thumbnail" src="images/steam/367540.png" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Starbound - Unstable</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">168</span>
+            <img class="steam-thumbnail" src="images/steam/503560.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>911 Operator</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">169</span>
+            <img class="steam-thumbnail" src="images/steam/407530.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>ARK: Survival Of The Fittest</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">170</span>
+            <img class="steam-thumbnail" src="images/steam/291550.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Brawlhalla</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">171</span>
+            <img class="steam-thumbnail" src="images/steam/228200.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Company of Heroes</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">172</span>
+            <img class="steam-thumbnail" src="images/steam/4560.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Company of Heroes - Legacy Edition</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">173</span>
+            <img class="steam-thumbnail" src="images/steam/9340.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Company of Heroes: Opposing Fronts</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">174</span>
+            <img class="steam-thumbnail" src="images/steam/20540.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Company of Heroes: Tales of Valor</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">175</span>
+            <img class="steam-thumbnail" src="images/steam/420740.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>The Deed</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">176</span>
+            <img class="steam-thumbnail" src="images/steam/654310.png" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>For Honor - Public Test</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">177</span>
+            <img class="steam-thumbnail" src="images/steam/3240220.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Grand Theft Auto V 인핸스드</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">178</span>
+            <img class="steam-thumbnail" src="images/steam/48000.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>LIMBO</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">179</span>
+            <img class="steam-thumbnail" src="images/steam/312610.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>METAL SLUG X</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">180</span>
+            <img class="steam-thumbnail" src="images/steam/457140.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Oxygen Not Included</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">181</span>
+            <img class="steam-thumbnail" src="images/steam/596350.png" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Paladins - Public Test</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">182</span>
+            <img class="steam-thumbnail" src="images/steam/1372110.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>죠죠의 기묘한 모험 올 스타 배틀 R</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">183</span>
+            <img class="steam-thumbnail" src="images/steam/878760.png" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Realm Royale - Test Server</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">184</span>
+            <img class="steam-thumbnail" src="images/steam/700580.png" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Rust - Staging Branch</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">185</span>
+            <img class="steam-thumbnail" src="images/steam/208610.png" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Skullgirls ∞Endless Beta∞</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">186</span>
+            <img class="steam-thumbnail" src="images/steam/740240.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Snake Eyes Dungeon</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">187</span>
+            <img class="steam-thumbnail" src="images/steam/221910.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>The Stanley Parable</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">188</span>
+            <img class="steam-thumbnail" src="images/steam/690040.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>SUPERHOT: MIND CONTROL DELETE</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">189</span>
+            <img class="steam-thumbnail" src="images/steam/489630.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>Warhammer 40,000: Gladius - Relics of War</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+          <li>
+            <span class="steam-rank" aria-hidden="true">190</span>
+            <img class="steam-thumbnail" src="images/steam/292030.jpeg" alt="" width="112" height="56" loading="lazy">
+            <div class="steam-game-info">
+              <strong>The Witcher 3: Wild Hunt — Remastered</strong>
+              <span class="steam-duration">플레이 시간 표시 없음</span>
+              <span class="steam-achievements">도전 과제 표시 없음</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer id="contact" class=""><div><p class="eyebrow">THANK YOU</p><h2>좋은 게임을 만드는 일에<br>꾸준히 기여하겠습니다.</h2></div><div class="footer-meta"><p>Contact · 이기현</p><div class="contact-item"><img class="contact-icon" src="images/gmail-icon.png" alt="Gmail"><span>rlgus845@gmail.com</span></div><div class="contact-item"><img class="contact-icon" src="images/phone-icon.png" alt="전화"><span class="footer-phone">010 - XXXX - XXXX</span></div><small>LEE KIHYEON</small></div></footer>
+  <script>
+    const projectCards=[...document.querySelectorAll('#projectTrack .project-card')];
+    const projectPages=[...document.querySelectorAll('[data-project-page]')];
+    let activeProject=0;
+    let projectWheelLocked=false;
+    const showProject=(index)=>{
+      activeProject=Math.max(0,Math.min(index,projectCards.length-1));
+      projectCards.forEach((card,cardIndex)=>{
+        const isActive=cardIndex===activeProject;
+        card.classList.toggle('is-active',isActive);
+        card.setAttribute('aria-hidden',String(!isActive));
+      });
+      projectPages.forEach((page,pageIndex)=>page.setAttribute('aria-current',String(pageIndex===activeProject)));
+    };
+    projectPages.forEach(page=>page.addEventListener('click',()=>showProject(Number(page.dataset.projectPage))));
+    document.getElementById('projectTrack').addEventListener('wheel',(event)=>{
+      if(!event.deltaY)return;
+      event.preventDefault();
+      if(projectWheelLocked)return;
+      projectWheelLocked=true;
+      showProject(activeProject+(event.deltaY>0?1:-1));
+      window.setTimeout(()=>{projectWheelLocked=false},420);
+    },{passive:false});
+    showProject(0);
+
+    document.addEventListener('click', (event) => {
+      const toggle = event.target.closest('.steam-toggle');
+      if (!toggle) return;
+
+      const list = document.getElementById(toggle.getAttribute('aria-controls'));
+      const expanded = toggle.getAttribute('aria-expanded') === 'false';
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? '목록 접기' : '전체 190개 보기';
+
+      if (expanded) {
+        list.tabIndex = 0;
+        list.focus({preventScroll: true});
+      } else {
+        list.scrollTop = 0;
+        list.removeAttribute('tabindex');
+      }
+    });
+  </script>
+  
+
+
+
+
+</body></html>
